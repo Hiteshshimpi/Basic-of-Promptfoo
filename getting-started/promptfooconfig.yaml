@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: 'Getting started'
+# Optionally set API keys here instead of exporting environment variables.
+# Never commit real keys to source control.
+# env:
+#   OPENAI_API_KEY: sk-...
+prompts:
+  - prompts.txt
+
+providers:
+  - openrouter:meta-llama/llama-3.1-8b-instruct
+  - openrouter:openai/gpt-4o-mini
+  # Or setup models from other providers
+  # - anthropic:messages:claude-sonnet-4-6
+  # - google:gemini-3.1-pro-preview
+
+tests:
+  - description: 'Test translation to French'
+    vars:
+      text: "Hello world"
+    assert:
+      - type: contains
+        value: 'Bonjour monde'
+      - type: starts-with
+        value: 'Bonjour'
+
+
+
+#    - openrouter:meta-llama/llama-3.1-8b-instruct:free
+#    - openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
